@@ -1,0 +1,112 @@
+[
+  {
+    "id": 131,
+    "question": "You need an agent system that researches 3 independent data sources (BigQuery, Jira, Web Search) simultaneously before synthesizing one report. Which orchestration pattern fits best?",
+    "options": {
+      "A": "Parallel fan-out (e.g., ParallelAgent) followed by a Synthesizer agent",
+      "B": "Strictly single-threaded sequential polling",
+      "C": "Infinite LoopAgent with no exit condition",
+      "D": "Manual copy-paste between browser tabs"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 132,
+    "question": "Which pattern implements iterative self-correction where a Generator agent drafts code/SQL and a Critic agent reviews it until approved?",
+    "options": {
+      "A": "Loop / Critic-Refiner pattern (LoopAgent with escalate=True on approval or max_iterations)",
+      "B": "Single-shot zero-context prompt",
+      "C": "Static lookup dictionary",
+      "D": "Broadcast pub/sub topic"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 133,
+    "question": "In a multi-agent Coordinator/Router architecture, how does the root agent decide which specialist sub-agent handles a user request?",
+    "options": {
+      "A": "By inspecting each sub-agent's name and description and issuing an agent transfer / delegation call",
+      "B": "By hashing the user's IP address",
+      "C": "By running all sub-agents randomly",
+      "D": "By alphabetical order of file names"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 134,
+    "question": "What is a common failure mode when chaining 5+ LLM agents sequentially without structured handoff schemas?",
+    "options": {
+      "A": "Compounding errors, context drift, and high end-to-end latency",
+      "B": "Zero token consumption",
+      "C": "Guaranteed 100% deterministic accuracy",
+      "D": "Automatic GPU overclocking"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 135,
+    "question": "When using LangGraph with Vertex AI Gemini, how are cyclic agent loops and conditional branches modeled?",
+    "options": {
+      "A": "As a directed graph of state nodes and conditional edges operating on a shared TypedDict/Pydantic State",
+      "B": "As a flat CSV file",
+      "C": "As a cron job",
+      "D": "As a static Dockerfile"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 136,
+    "question": "How should a long-running multi-agent workflow (taking 5–10 minutes) be exposed to a web frontend without timing out HTTP requests?",
+    "options": {
+      "A": "Run asynchronously (e.g., Cloud Tasks / Pub/Sub / ADK streaming or job polling) and stream progress via SSE/WebSockets",
+      "B": "Block a synchronous HTTP request for 10 minutes with a 5-second client timeout",
+      "C": "Ask the user to refresh every millisecond",
+      "D": "Store the workflow inside localStorage"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 137,
+    "question": "Why is scoping each sub-agent's toolset to only the tools it needs (least-privilege tool assignment) a best practice?",
+    "options": {
+      "A": "It reduces prompt bloat, lowers tool-selection confusion, and limits blast radius if one agent misbehaves",
+      "B": "It prevents the agent from reading English",
+      "C": "It disables Vertex AI billing",
+      "D": "It forces all tools to run on CPU"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 138,
+    "question": "In a SequentialAgent pipeline (Researcher -> Writer -> Reviewer), how should the Writer read the Researcher's output cleanly?",
+    "options": {
+      "A": "Reference the Researcher's output_key state variable (e.g., {research_notes}) in the Writer's instruction",
+      "B": "Re-run the Researcher from scratch inside the Writer",
+      "C": "Use global Python globals across concurrent requests",
+      "D": "Parse HTML screenshots via OCR"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 139,
+    "question": "What does 'agent handoff' vs 'agent-as-tool' (AgentTool) mean in multi-agent orchestration?",
+    "options": {
+      "A": "Handoff transfers conversation control to the sub-agent; AgentTool invokes the sub-agent like a function and returns its result to the parent agent",
+      "B": "Both delete the conversation",
+      "C": "AgentTool shuts down the parent agent permanently",
+      "D": "Handoff only works offline"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 140,
+    "question": "To stop a LoopAgent early once a Critic agent confirms the output meets quality criteria, what mechanism is used?",
+    "options": {
+      "A": "Setting EventActions(escalate=True) (or an exit_loop tool) alongside max_iterations",
+      "B": "Throwing SIGKILL at the OS process",
+      "C": "Deleting the Vertex AI endpoint",
+      "D": "Setting temperature to 0"
+    },
+    "correct_answer": "A"
+  }
+]

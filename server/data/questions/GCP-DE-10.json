@@ -1,0 +1,112 @@
+[
+  {
+    "id": 91,
+    "question": "Which unified data fabric service on Google Cloud lets you manage data quality checks, data lineage, glossary terms, and discovery across BigQuery and Cloud Storage?",
+    "options": {
+      "A": "Dataplex",
+      "B": "Cloud Endpoints",
+      "C": "Cloud Run",
+      "D": "Cloud NAT"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 92,
+    "question": "You want to automatically track where a BigQuery column originated (Dataflow -> staging table -> reporting view) to speed up root-cause analysis. Which feature provides this?",
+    "options": {
+      "A": "Dataplex Data Lineage",
+      "B": "Cloud Trace",
+      "C": "VPC Flow Logs",
+      "D": "Cloud Armor"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 93,
+    "question": "A streaming Dataflow pipeline's System Lag metric in Cloud Monitoring is steadily climbing from 5 seconds to 30 minutes. What does this indicate?",
+    "options": {
+      "A": "Workers cannot keep up with incoming Pub/Sub volume (backpressure/bottleneck in a DoFn or sink)",
+      "B": "BigQuery storage is in long-term tier",
+      "C": "All messages were processed ahead of schedule",
+      "D": "Pub/Sub topic was deleted"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 94,
+    "question": "You need to export all VPC Flow Logs and Cloud Audit Logs centrally for long-term SIEM analysis in BigQuery. What should you configure?",
+    "options": {
+      "A": "Cloud Logging Log Sink (Router) targeting a BigQuery dataset",
+      "B": "Manual download from Cloud Console daily",
+      "C": "Cloud Spanner change streams",
+      "D": "Memorystore persistence"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 95,
+    "question": "Which Dataplex feature lets you schedule automated rules checking completeness, uniqueness, and validity on BigQuery tables without writing custom Spark code?",
+    "options": {
+      "A": "Dataplex Auto Data Quality",
+      "B": "Cloud Scheduler + curl",
+      "C": "Bigtable Garbage Collection",
+      "D": "Cloud CDN"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 96,
+    "question": "How can you protect a BigQuery project from runaway ad-hoc user queries consuming excessive on-demand bytes?",
+    "options": {
+      "A": "Set custom cost controls (daily bytes billed quota per user/project) or cap reservation max slots",
+      "B": "Delete all views",
+      "C": "Disable Cloud Logging",
+      "D": "Use Legacy SQL only"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 97,
+    "question": "When troubleshooting a slow BigQuery job, which INFORMATION_SCHEMA view shows slot usage, shuffle bytes, and stage timings across recent project jobs?",
+    "options": {
+      "A": "INFORMATION_SCHEMA.JOBS (or JOBS_BY_PROJECT)",
+      "B": "INFORMATION_SCHEMA.COLUMNS",
+      "C": "INFORMATION_SCHEMA.PARTITIONS_LEGACY",
+      "D": "pg_stat_activity"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 98,
+    "question": "Which BigQuery feature provides automatic anomaly detection and schema-change resilience when ingesting semi-structured JSON logs?",
+    "options": {
+      "A": "Native JSON data type with dot-notation querying",
+      "B": "Fixed-width ASCII flat files",
+      "C": "Cloud Bigtable",
+      "D": "Cloud Filestore"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 99,
+    "question": "Your team wants to export BigQuery query results directly to Cloud Storage as Parquet files on a recurring basis from SQL. Which SQL statement accomplishes this?",
+    "options": {
+      "A": "EXPORT DATA OPTIONS(uri='gs://...', format='PARQUET', ...) AS SELECT ...",
+      "B": "BACKUP TABLE TO GCS",
+      "C": "COPY INTO BUCKET",
+      "D": "SELECT * INTO FILE"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 100,
+    "question": "Which metric in Cloud Monitoring alerts you when a Cloud Pub/Sub subscription is falling behind and accumulating unacknowledged messages?",
+    "options": {
+      "A": "subscription/num_undelivered_messages and subscription/oldest_unacked_message_age",
+      "B": "compute/instance/cpu/utilization",
+      "C": "bigquery/storage/stored_bytes",
+      "D": "storage/api/request_count"
+    },
+    "correct_answer": "A"
+  }
+]

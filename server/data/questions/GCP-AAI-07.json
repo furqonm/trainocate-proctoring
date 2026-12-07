@@ -1,0 +1,112 @@
+[
+  {
+    "id": 161,
+    "question": "What is the difference between short-term session state and long-term agent memory?",
+    "options": {
+      "A": "Short-term state tracks the current conversation/task turns; long-term memory persists user preferences, facts, and past learnings across separate sessions",
+      "B": "Short-term state is stored on tape; long-term memory is only in RAM",
+      "C": "They are identical",
+      "D": "Long-term memory is deleted after every tool call"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 162,
+    "question": "Which managed Vertex AI Agent Engine capability stores and retrieves personalized long-term memories across user sessions?",
+    "options": {
+      "A": "Vertex AI Memory Bank (with Sessions service)",
+      "B": "Cloud CDN",
+      "C": "Cloud Armor",
+      "D": "Artifact Registry"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 163,
+    "question": "Why can blindly appending every raw tool output (e.g., 50 KB API JSON payloads) into conversation history hurt an agent?",
+    "options": {
+      "A": "It rapidly fills the context window, increases latency/cost, and causes 'lost-in-the-middle' attention degradation",
+      "B": "Gemini rejects conversations longer than 2 turns",
+      "C": "JSON cannot be stored in memory",
+      "D": "It breaks HTTPS certificates"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 164,
+    "question": "Which strategy keeps long-running agent conversations fast and within token budgets?",
+    "options": {
+      "A": "Summarizing older turns, pruning verbose tool outputs into concise artifacts, and keeping recent turns verbatim",
+      "B": "Repeating the system prompt after every word",
+      "C": "Disabling session state completely",
+      "D": "Restarting the server every 30 seconds"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 165,
+    "question": "In ADK, how are user-wide persistent preferences distinguished from single-session state keys?",
+    "options": {
+      "A": "Using key prefixes like 'user:' (cross-session per user) or 'app:' vs unprefixed session-scoped keys",
+      "B": "By storing user preferences in window.title",
+      "C": "By naming variables in uppercase only",
+      "D": "By creating a new Cloud project per user"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 166,
+    "question": "When storing agent session state in production (e.g., Cloud Run with multiple replicas), why is in-memory Python dict storage insufficient?",
+    "options": {
+      "A": "Requests may hit different container instances and restarts wipe RAM; use managed SessionService (Vertex AI / AlloyDB / Cloud SQL / Redis)",
+      "B": "Python dicts cannot hold strings",
+      "C": "In-memory dicts only work on Linux",
+      "D": "Cloud Run forbids Python dicts"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 167,
+    "question": "When an agent generates large intermediate files (charts, CSV exports, PDF reports), what is the best way to handle them in state?",
+    "options": {
+      "A": "Store them via an Artifact Service (e.g., Cloud Storage) and keep only lightweight artifact references/IDs in conversation context",
+      "B": "Base64-encode a 50 MB CSV directly into the chat prompt",
+      "C": "Print binary bytes to stderr",
+      "D": "Email them to the root user"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 168,
+    "question": "What privacy precaution is required when extracting long-term memories from user conversations?",
+    "options": {
+      "A": "Scope memories strictly per authenticated user/tenant ID, avoid storing raw secrets/PCI, and support user deletion/expiry",
+      "B": "Share one global memory pool across all customers",
+      "C": "Log all passwords into long-term memory",
+      "D": "Make memories publicly searchable"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 169,
+    "question": "How does semantic memory retrieval improve long-term memory over loading all past facts into every prompt?",
+    "options": {
+      "A": "Only the top-K memories relevant to the current query are fetched and injected, keeping prompts focused and scalable",
+      "B": "It deletes 90% of user data randomly",
+      "C": "It disables embeddings",
+      "D": "It forces single-turn conversations"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 170,
+    "question": "If an agent switches between two sub-agents in the same session, why should they share a unified session/event log?",
+    "options": {
+      "A": "So the second agent inherits full prior context without forcing the user to repeat themselves",
+      "B": "To double the token cost",
+      "C": "To prevent tool execution",
+      "D": "To bypass IAM checks"
+    },
+    "correct_answer": "A"
+  }
+]

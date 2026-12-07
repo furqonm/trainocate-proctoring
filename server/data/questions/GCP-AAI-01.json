@@ -1,0 +1,112 @@
+[
+  {
+    "id": 101,
+    "question": "What primarily distinguishes an Agentic AI system from a single-turn LLM prompt-response application?",
+    "options": {
+      "A": "Its ability to autonomously plan, invoke external tools/APIs, observe outcomes, and iterate across multiple steps toward a goal",
+      "B": "It uses a larger context window without any tools",
+      "C": "It disables temperature sampling",
+      "D": "It only works offline on local CSV files"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 102,
+    "question": "In the ReAct (Reasoning + Acting) agent loop, what happens immediately after the model emits a tool/function call?",
+    "options": {
+      "A": "The application/runtime executes the tool and feeds the tool's observation back to the model for the next reasoning step",
+      "B": "The model terminates immediately without reading the result",
+      "C": "The user must manually retrain the model",
+      "D": "The prompt is discarded from memory"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 103,
+    "question": "Which Google Cloud platform provides managed model hosting (Gemini), Agent Engine, RAG grounding, and evaluation for enterprise agentic applications?",
+    "options": {
+      "A": "Vertex AI",
+      "B": "Cloud DNS",
+      "C": "Cloud Filestore",
+      "D": "Cloud Interconnect"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 104,
+    "question": "When designing an agent with Gemini, why should you use system_instruction separately from user messages?",
+    "options": {
+      "A": "To establish persistent role, behavioral constraints, and safety rules clearly separated from untrusted user input",
+      "B": "System instructions bypass billing",
+      "C": "User messages cannot contain text",
+      "D": "System instructions disable function calling"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 105,
+    "question": "Which Gemini capability allows an agent to reason step-by-step on complex planning or debugging tasks before emitting final actions?",
+    "options": {
+      "A": "Thinking / extended reasoning mode (e.g., Gemini thinking budget)",
+      "B": "Zero-shot image upscaling",
+      "C": "JPEG compression",
+      "D": "Static regex matching"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 106,
+    "question": "When should you choose a lighter model like Gemini Flash over a heavier reasoning model inside a multi-step agent?",
+    "options": {
+      "A": "For high-frequency routing, classification, and simple tool-dispatch steps where low latency and cost matter",
+      "B": "Never; all steps must use the largest model",
+      "C": "Only when training from scratch",
+      "D": "When you want to disable JSON output"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 107,
+    "question": "What is a key risk of giving an autonomous agent unconstrained loop iterations without a max_steps or budget limit?",
+    "options": {
+      "A": "Infinite tool-calling loops causing runaway latency and token costs",
+      "B": "Automatic deletion of IAM roles",
+      "C": "Conversion of Python code to Rust",
+      "D": "Loss of HTTPS encryption"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 108,
+    "question": "In an agentic workflow, what does 'deterministic workflow + LLM routing' mean?",
+    "options": {
+      "A": "Using predictable code/state machines for critical business steps while letting the LLM classify intent or synthesize responses",
+      "B": "Letting the LLM randomly pick database passwords",
+      "C": "Running the same prompt 100 times in parallel",
+      "D": "Removing all error handling from API calls"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 109,
+    "question": "Which Google Cloud API/SDK should you use in production for unified access to Gemini models, Vertex AI features, and tool calling?",
+    "options": {
+      "A": "Google Gen AI SDK (google-genai) configured for Vertex AI",
+      "B": "Legacy PaLM 1 REST API",
+      "C": "Cloud Storage XML API",
+      "D": "Compute Engine serial console"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 110,
+    "question": "Why is idempotency important for tools invoked by an AI agent (e.g., create_ticket or issue_refund)?",
+    "options": {
+      "A": "Agents may retry or re-plan on transient errors; idempotency keys prevent duplicate side effects",
+      "B": "Idempotency makes prompts shorter",
+      "C": "It allows skipping authentication",
+      "D": "It disables tool schemas"
+    },
+    "correct_answer": "A"
+  }
+]

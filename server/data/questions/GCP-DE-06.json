@@ -1,0 +1,112 @@
+[
+  {
+    "id": 51,
+    "question": "You use Cloud Composer (managed Apache Airflow) to orchestrate daily ingestion and BigQuery transforms. Why should heavy pandas/Spark data processing NOT run inside PythonOperator tasks?",
+    "options": {
+      "A": "PythonOperator only supports Python 2",
+      "B": "Composer workers are sized for lightweight orchestration; heavy compute starves the scheduler/workers and affects other DAGs",
+      "C": "Cloud Composer cannot access Cloud Storage",
+      "D": "Airflow tasks have a 10-second hard timeout"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 52,
+    "question": "Which Airflow operator in Cloud Composer triggers a BigQuery SQL query and waits for completion?",
+    "options": {
+      "A": "BigQueryInsertJobOperator",
+      "B": "BashOperator with curl",
+      "C": "PythonOperator reading 100 GB into memory",
+      "D": "ComputeEngineStartInstanceOperator"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 53,
+    "question": "You need a Cloud Composer DAG to start only after a vendor uploads a _SUCCESS file to a Cloud Storage bucket. Which component should you use?",
+    "options": {
+      "A": "GCSObjectExistenceSensor (prefer deferrable mode) or Eventarc/Cloud Run trigger",
+      "B": "time.sleep(3600) inside PythonOperator",
+      "C": "Manual SSH cron job",
+      "D": "BigQuery BI Engine"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 54,
+    "question": "Your team wants to manage SQL-based ELT transformations inside BigQuery using version-controlled SQLX files, dependency graphs, and data quality assertions. Which GCP service fits best?",
+    "options": {
+      "A": "Dataform",
+      "B": "Cloud Pub/Sub",
+      "C": "Cloud Bigtable",
+      "D": "Dataproc"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 55,
+    "question": "How do deferrable operators in Cloud Composer 2/3 reduce worker resource consumption when waiting on long-running Dataflow or BigQuery jobs?",
+    "options": {
+      "A": "They release the Airflow worker slot and hand off async polling to the lightweight Triggerer process",
+      "B": "They shut down the Cloud SQL metadata database",
+      "C": "They convert the DAG into a Cloud Function",
+      "D": "They disable task retries"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 56,
+    "question": "You need to orchestrate a short serverless sequence of HTTP API calls (Cloud Run + BigQuery API + Slack webhook) with pay-per-step pricing and no Airflow environment overhead. Which service is best?",
+    "options": {
+      "A": "Cloud Workflows",
+      "B": "Cloud Composer Large Environment",
+      "C": "Dataproc Persistent Cluster",
+      "D": "GKE Autopilot"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 57,
+    "question": "In Cloud Composer, how should you store database passwords or third-party API keys used by DAGs?",
+    "options": {
+      "A": "Hardcode them inside the DAG .py file",
+      "B": "Store them in Secret Manager configured as Airflow's secrets backend",
+      "C": "Put them in a public Cloud Storage bucket",
+      "D": "Write them as Airflow DAG description strings"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 58,
+    "question": "What happens when you enable catchup=True in an Airflow DAG with start_date set 6 months in the past?",
+    "options": {
+      "A": "Airflow schedules backfill DAG runs for all missed intervals since start_date",
+      "B": "Airflow deletes old BigQuery partitions",
+      "C": "Airflow skips all historical dates",
+      "D": "Composer upgrades its Airflow version"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 59,
+    "question": "Which managed drag-and-drop ETL service on Google Cloud (built on CDAP) is best for non-coding analysts building visual pipelines?",
+    "options": {
+      "A": "Cloud Data Fusion",
+      "B": "Cloud Bigtable",
+      "C": "Cloud Spanner",
+      "D": "Cloud Armor"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 60,
+    "question": "In Dataform, what does adding assertions { uniqueKey: ['order_id'], nonNull: ['customer_id'] } in a SQLX config block accomplish?",
+    "options": {
+      "A": "Automatically creates BigQuery tests that fail the pipeline if duplicate or null keys are detected",
+      "B": "Encrypts the columns with Cloud KMS",
+      "C": "Partitions the table by order_id",
+      "D": "Exports the table to Cloud Storage"
+    },
+    "correct_answer": "A"
+  }
+]

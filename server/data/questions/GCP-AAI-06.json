@@ -1,0 +1,112 @@
+[
+  {
+    "id": 151,
+    "question": "What problem does the Model Context Protocol (MCP) solve for AI agents?",
+    "options": {
+      "A": "It standardizes how AI agents connect to external tools, resources, and data sources (like USB-C for AI tools) instead of custom one-off glue code",
+      "B": "It replaces TCP/IP on Ethernet networks",
+      "C": "It trains neural networks without GPUs",
+      "D": "It compresses video streams into H.264"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 152,
+    "question": "What are the three core primitives exposed by an MCP server?",
+    "options": {
+      "A": "Tools (executable functions), Resources (read-only data/context), and Prompts (reusable prompt templates)",
+      "B": "Tables, Views, and Triggers",
+      "C": "Pods, Services, and Ingresses",
+      "D": "Buckets, Objects, and ACLs"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 153,
+    "question": "What is the primary difference between MCP and Google's Agent2Agent (A2A) protocol?",
+    "options": {
+      "A": "MCP connects an agent to tools/data; A2A enables independent AI agents (across frameworks/vendors) to discover each other and collaborate on tasks",
+      "B": "MCP is only for Windows; A2A is only for mobile",
+      "C": "A2A replaces SQL databases",
+      "D": "They are identical protocols with different names"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 154,
+    "question": "In the Agent2Agent (A2A) protocol, how does a client agent discover a remote agent's capabilities, authentication, and skills?",
+    "options": {
+      "A": "By fetching the remote agent's Agent Card (typically /.well-known/agent.json)",
+      "B": "By port-scanning TCP 1–65535",
+      "C": "By reading the remote server's private keys",
+      "D": "By sending an email to the admin"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 155,
+    "question": "When running a remote MCP server on Cloud Run for multiple agents to use, which transport is recommended?",
+    "options": {
+      "A": "Streamable HTTP (or SSE over HTTPS) with IAM / OAuth authentication",
+      "B": "Local stdio pipes across different physical machines",
+      "C": "Unencrypted Telnet",
+      "D": "FTP file polling"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 156,
+    "question": "In A2A, how are long-running tasks between two autonomous agents tracked?",
+    "options": {
+      "A": "Through stateful Task objects with lifecycle states (submitted, working, input-required, completed, failed) and optional SSE/push updates",
+      "B": "Through single-byte UDP packets",
+      "C": "By rebooting both servers",
+      "D": "By writing to a shared USB drive"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 157,
+    "question": "Why should an MCP server validate all tool arguments using strict schemas (e.g., Pydantic/Zod) before touching databases or shells?",
+    "options": {
+      "A": "Even trusted agents can hallucinate invalid parameters or be influenced by prompt injection in retrieved data",
+      "B": "MCP servers do not support JSON",
+      "C": "Validation makes the LLM output longer",
+      "D": "It disables authentication"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 158,
+    "question": "Google's MCP Toolbox for Databases allows agents to query Cloud SQL, AlloyDB, Spanner, or BigQuery safely. Why is this better than giving an agent raw unrestricted SQL?",
+    "options": {
+      "A": "Parameterized predefined SQL tools prevent SQL injection, enforce connection pooling, and restrict which queries/tables can run",
+      "B": "Agents cannot generate SQL strings",
+      "C": "It eliminates the need for a database",
+      "D": "It converts SQL into CSS"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 159,
+    "question": "When integrating an external third-party MCP server into your enterprise agent, what security risk must you review?",
+    "options": {
+      "A": "Tool-poisoning / hidden instructions in tool descriptions and excessive OAuth scopes",
+      "B": "CSS color mismatch",
+      "C": "Monitor refresh rate",
+      "D": "Keyboard layout differences"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 160,
+    "question": "In an A2A workflow, what does the 'input-required' task state allow a remote specialist agent to do?",
+    "options": {
+      "A": "Pause and ask the calling agent/user for missing clarification or approval before completing the task",
+      "B": "Immediately delete the user account",
+      "C": "Restart the host operating system",
+      "D": "Bypass authentication checks"
+    },
+    "correct_answer": "A"
+  }
+]

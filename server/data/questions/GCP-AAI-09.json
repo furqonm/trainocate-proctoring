@@ -1,0 +1,112 @@
+[
+  {
+    "id": 181,
+    "question": "Why is evaluating an AI agent harder than evaluating a single-turn text classifier?",
+    "options": {
+      "A": "Agents execute multi-step trajectories (tool selection, arguments, ordering, recovery) and non-deterministic outputs, so both final answer and trajectory must be evaluated",
+      "B": "Agents never return text",
+      "C": "Agents cannot be tested automatically",
+      "D": "Standard unit tests cannot mock APIs"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 182,
+    "question": "In agent evaluation, what is 'trajectory evaluation'?",
+    "options": {
+      "A": "Comparing the sequence of tool calls and arguments the agent took against an expected/golden tool-call path",
+      "B": "Measuring physical mouse cursor speed",
+      "C": "Calculating the Earth's orbit",
+      "D": "Counting lines of CSS"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 183,
+    "question": "Which Google Cloud service provides LLM-as-a-judge metrics, rubric-based grading, and trajectory metrics for Gemini agents?",
+    "options": {
+      "A": "Vertex AI Gen AI Evaluation Service",
+      "B": "Cloud Armor",
+      "C": "Cloud Scheduler",
+      "D": "Cloud Interconnect"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 184,
+    "question": "How does OpenTelemetry + Cloud Trace help debug a slow or failing multi-agent production request?",
+    "options": {
+      "A": "It captures distributed spans across each LLM call, retrieval query, and tool invocation with exact latencies, token counts, and errors",
+      "B": "It automatically rewrites buggy Python code",
+      "C": "It replaces unit tests",
+      "D": "It disables model safety filters"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 185,
+    "question": "Why should you mock external side-effect tools (payment gateways, email senders) during automated CI regression evaluation?",
+    "options": {
+      "A": "So evaluations are fast, repeatable, safe, and don't trigger real charges or external spam on every PR",
+      "B": "Because CI cannot run Python",
+      "C": "Because real APIs never return JSON",
+      "D": "To hide failures in production"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 186,
+    "question": "What is an 'evalset' (evaluation dataset) in ADK / agent testing?",
+    "options": {
+      "A": "A curated collection of multi-turn conversations, expected tool trajectories, and expected final responses used to catch regressions",
+      "B": "A list of production user passwords",
+      "C": "A firewall IP blocklist",
+      "D": "A Terraform state lock file"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 187,
+    "question": "Which metric measures whether an agent called the right tools with valid arguments regardless of phrasing differences in the final text?",
+    "options": {
+      "A": "Tool-call precision / recall / trajectory exact or in-order match",
+      "B": "ROUGE-1 character length only",
+      "C": "HTTP 404 count",
+      "D": "Disk IOPS"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 188,
+    "question": "When using an LLM-as-a-judge to score agent responses, how do you reduce judge bias and inconsistency?",
+    "options": {
+      "A": "Use clear point-by-point rubrics, pairwise comparisons or low temperature, and calibrate against human-labeled golden examples",
+      "B": "Use random scores from 1 to 100",
+      "C": "Let the same weak prompt judge itself with no rubric",
+      "D": "Ignore all failure cases"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 189,
+    "question": "What should you monitor in production to detect silent quality degradation after a prompt or model version update?",
+    "options": {
+      "A": "Tool error rates, fallback/escalation rates, latency (p50/p95), token cost per task, and user thumbs-down / human review samples",
+      "B": "Only server disk temperature",
+      "C": "Only static HTML file size",
+      "D": "Nothing once deployed"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 190,
+    "question": "In Vertex AI / ADK, why is capturing prompt/tool-call version metadata alongside traces important?",
+    "options": {
+      "A": "It enables correlating quality/cost shifts directly to specific prompt, tool, or model revisions",
+      "B": "It reduces RAM usage to zero",
+      "C": "It bypasses Cloud IAM",
+      "D": "It converts Python to JavaScript"
+    },
+    "correct_answer": "A"
+  }
+]

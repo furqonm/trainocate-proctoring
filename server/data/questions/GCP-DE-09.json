@@ -1,0 +1,112 @@
+[
+  {
+    "id": 81,
+    "question": "Which Google Cloud service automatically discovers, classifies, and masks/tokenizes sensitive data like credit cards and SSNs before storing them in BigQuery?",
+    "options": {
+      "A": "Sensitive Data Protection (Cloud DLP)",
+      "B": "Cloud Armor",
+      "C": "Cloud Trace",
+      "D": "Cloud CDN"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 82,
+    "question": "Following the principle of least privilege, which IAM role should a Dataflow worker service account have if it only needs to read from one input bucket?",
+    "options": {
+      "A": "roles/storage.objectViewer scoped to that specific bucket",
+      "B": "roles/owner at the organization level",
+      "C": "roles/storage.admin at the project level",
+      "D": "roles/editor on all projects"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 83,
+    "question": "Your security team requires full control over encryption keys used by BigQuery and Cloud Storage, including the ability to revoke keys immediately. Which key management option should you use?",
+    "options": {
+      "A": "Customer-Managed Encryption Keys (CMEK) in Cloud KMS",
+      "B": "Default Google-managed encryption only",
+      "C": "Base64 encoding in application code",
+      "D": "Disabling TLS"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 84,
+    "question": "How do you prevent data exfiltration by ensuring BigQuery and Cloud Storage APIs can only be accessed from authorized VPC networks and never over the public internet to external projects?",
+    "options": {
+      "A": "VPC Service Controls (service perimeter)",
+      "B": "Cloud Load Balancing HTTP redirect",
+      "C": "Enabling public IP addresses on Dataproc",
+      "D": "Using Signed URLs with 7-day expiry"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 85,
+    "question": "In BigQuery, how do you restrict access so that HR analysts can see employee salary rows only for their assigned country_code?",
+    "options": {
+      "A": "Row-Level Access Policies (CREATE ROW ACCESS POLICY)",
+      "B": "Column-level encryption without keys",
+      "C": "Creating separate Google Cloud projects per employee",
+      "D": "Disabling Cloud Audit Logs"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 86,
+    "question": "Which BigQuery security feature masks sensitive column values (e.g., showing only the last 4 digits of a phone number) based on a user's IAM policy tag?",
+    "options": {
+      "A": "Dynamic Data Masking with Policy Tags (Data Catalog / Dataplex)",
+      "B": "Time travel",
+      "C": "Clustering",
+      "D": "Materialized Views"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 87,
+    "question": "Why should service account JSON key files NOT be downloaded and committed to Git repositories?",
+    "options": {
+      "A": "Leaked long-lived keys grant persistent access; prefer Workload Identity Federation, attached service accounts, or short-lived tokens",
+      "B": "JSON keys expire after 5 seconds",
+      "C": "Git cannot store JSON files",
+      "D": "Service accounts do not work without Compute Engine"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 88,
+    "question": "Which audit log type in Google Cloud records every BigQuery SQL query executed by users (Data Read / Data Write)?",
+    "options": {
+      "A": "Data Access Audit Logs",
+      "B": "System Event Audit Logs only",
+      "C": "VPC Flow Logs",
+      "D": "Cloud Build Logs"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 89,
+    "question": "How does Cloud Dataflow access BigQuery and Cloud Storage securely without external public IP addresses on worker VMs?",
+    "options": {
+      "A": "Configure Private IP (--no_use_public_ips) with Private Google Access enabled on the subnet",
+      "B": "Open firewall 0.0.0.0/0 TCP all ports",
+      "C": "Route traffic through a public proxy",
+      "D": "Disable VPC firewall rules"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 90,
+    "question": "When using Sensitive Data Protection deterministic encryption (CryptoDeterministicConfig) to tokenize user_id across multiple tables, what benefit do you retain?",
+    "options": {
+      "A": "Identical user_ids produce the same token so tables can still be joined without exposing raw PII",
+      "B": "Tokens are completely random on every row so joins are impossible",
+      "C": "Data size shrinks by 99%",
+      "D": "IAM permissions are no longer needed"
+    },
+    "correct_answer": "A"
+  }
+]

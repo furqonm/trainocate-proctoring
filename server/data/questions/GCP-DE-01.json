@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "question": "You are designing a 500 TB BigQuery table storing daily e-commerce transactions frequently filtered by transaction_date and customer_id. Which table design minimizes query cost and maximizes scan efficiency?",
+    "options": {
+      "A": "Use time-unit partitioning on transaction_date and clustering on customer_id",
+      "B": "Use unpartitioned tables with SELECT * and BI Engine enabled",
+      "C": "Store raw CSVs in Cloud Storage and query via External Tables",
+      "D": "Use integer range partitioning on customer_id without clustering"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 2,
+    "question": "A BigQuery table is partitioned by day on event_timestamp. Users frequently forget to include a date filter, causing expensive full-table scans. Which table setting prevents queries without a partition filter?",
+    "options": {
+      "A": "Enable require_partition_filter on the table",
+      "B": "Set partition_expiration_days to 1",
+      "C": "Convert the table to a materialized view",
+      "D": "Disable BigQuery slot autoscaling"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 3,
+    "question": "When clustering a BigQuery table on multiple columns (region, product_id, user_id), in what order should the clustering columns be listed?",
+    "options": {
+      "A": "Alphabetical order regardless of query patterns",
+      "B": "Most frequently filtered column first, followed by additional filter/group-by columns",
+      "C": "Highest-cardinality column last only when using JSON types",
+      "D": "Order does not matter in BigQuery clustering"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 4,
+    "question": "Which BigQuery feature lets you query the exact state of a table as it existed 3 days ago without maintaining manual backups?",
+    "options": {
+      "A": "Time travel using FOR SYSTEM_TIME AS OF",
+      "B": "Table snapshots scheduled every minute",
+      "C": "Cloud Storage Object Versioning",
+      "D": "BigQuery BI Engine reservation"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 5,
+    "question": "Your team wants to load 5 TB of Parquet files from Cloud Storage into BigQuery as a one-time batch load at the lowest possible cost. Which method should you choose?",
+    "options": {
+      "A": "Streaming inserts via the Storage Write API",
+      "B": "BigQuery batch load job (bq load / LOAD DATA)",
+      "C": "Pub/Sub BigQuery subscription",
+      "D": "Dataflow streaming pipeline"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 6,
+    "question": "You need to ingest 200,000 events per second into BigQuery with sub-second visibility and exactly-once semantics. Which ingestion API is recommended?",
+    "options": {
+      "A": "Legacy tabledata.insertAll streaming API",
+      "B": "BigQuery Storage Write API using committed or default streams",
+      "C": "Scheduled hourly Cloud Storage CSV loads",
+      "D": "Cloud SQL federated query"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 7,
+    "question": "A BigQuery table uses ingestion-time partitioning. Which pseudo-column is automatically available for filtering by ingestion date?",
+    "options": {
+      "A": "_PARTITIONTIME / _PARTITIONDATE",
+      "B": "_TABLE_SUFFIX",
+      "C": "_INGEST_TS",
+      "D": "_FILE_NAME"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 8,
+    "question": "You have many legacy date-sharded tables named events_20260101, events_20260102, etc. Which pseudo-column allows querying a date range across them using a wildcard?",
+    "options": {
+      "A": "_PARTITIONDATE",
+      "B": "_TABLE_SUFFIX",
+      "C": "_SHARD_ID",
+      "D": "_ROW_TIMESTAMP"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 9,
+    "question": "What happens to storage pricing in BigQuery when data in a partition has not been modified for 90 consecutive days?",
+    "options": {
+      "A": "It is automatically deleted unless archived",
+      "B": "It automatically transitions to long-term storage pricing (~50% lower)",
+      "C": "It moves to Cloud Storage Archive tier",
+      "D": "It requires manual compaction via OPTIMIZE TABLE"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 10,
+    "question": "Which BigQuery feature provides a zero-cost, read-only point-in-time copy that only bills for bytes changed after creation?",
+    "options": {
+      "A": "Table Clone / Table Snapshot",
+      "B": "CREATE TABLE AS SELECT (CTAS)",
+      "C": "Export to Avro in Cloud Storage",
+      "D": "Authorized View"
+    },
+    "correct_answer": "A"
+  }
+]

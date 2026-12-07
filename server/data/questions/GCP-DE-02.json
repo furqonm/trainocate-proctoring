@@ -1,0 +1,112 @@
+[
+  {
+    "id": 11,
+    "question": "A Looker Studio dashboard runs repeated aggregation queries over a 10 TB BigQuery table. Which BigQuery feature precomputes and incrementally maintains those aggregations automatically?",
+    "options": {
+      "A": "Authorized Dataset",
+      "B": "Materialized View",
+      "C": "External Table",
+      "D": "Search Index"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 12,
+    "question": "Your BigQuery workloads have unpredictable daytime spikes. You want predictable billing with capacity that scales up during bursts and down to zero when idle. Which edition/model fits best?",
+    "options": {
+      "A": "On-demand pricing with zero reservations",
+      "B": "BigQuery Reservations with autoscaling slots (baseline + max slots)",
+      "C": "Flat-rate dedicated 10,000 slots 24/7",
+      "D": "Exporting data to Cloud SQL for BI queries"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 13,
+    "question": "In the BigQuery execution plan, you notice a stage showing high 'wait' or 'shuffle' skew on a JOIN key because 80% of rows share NULL customer_id. What is the best fix?",
+    "options": {
+      "A": "Increase slot count tenfold",
+      "B": "Filter out or salt NULL keys before joining and place the larger table on the left",
+      "C": "Convert all columns to STRING",
+      "D": "Disable query cache"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 14,
+    "question": "Which BigQuery capability accelerates sub-second BI queries by caching hot column slices in memory?",
+    "options": {
+      "A": "BigQuery BI Engine",
+      "B": "BigQuery Data Transfer Service",
+      "C": "Cloud Composer",
+      "D": "Dataflow Flex Templates"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 15,
+    "question": "You want analysts to query sensitive customer tables without granting them direct SELECT access on the underlying base tables, while hiding PII columns. What should you use?",
+    "options": {
+      "A": "Authorized View or Row/Column-Level Access Policies",
+      "B": "Public dataset sharing",
+      "C": "Exporting tables to CSV in a public bucket",
+      "D": "Granting roles/bigquery.admin on the project"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 16,
+    "question": "Which SQL pattern in BigQuery is an anti-pattern that prevents partition pruning and increases bytes billed?",
+    "options": {
+      "A": "WHERE DATE(event_ts) = '2026-12-01' on an unclustered string column",
+      "B": "Applying a non-deterministic function or wrapping the partition column in complex expressions on legacy partitioned tables instead of direct range predicates",
+      "C": "Using SELECT specific_col1, specific_col2",
+      "D": "Using APPROX_COUNT_DISTINCT for large cardinality estimates"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 17,
+    "question": "You need to look up a single rare log ID inside a 100 TB BigQuery table of unstructured JSON payloads. Which BigQuery index type speeds up exact needle-in-a-haystack lookups?",
+    "options": {
+      "A": "B-Tree primary index",
+      "B": "BigQuery Search Index (CREATE SEARCH INDEX)",
+      "C": "Hash partition index",
+      "D": "Spatial R-tree index"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 18,
+    "question": "How can you estimate the cost of a BigQuery SQL query before actually executing it?",
+    "options": {
+      "A": "Run the query with LIMIT 1",
+      "B": "Perform a dry run (--dry_run) to inspect totalBytesProcessed",
+      "C": "Check Cloud Storage bucket metrics",
+      "D": "Use EXPLAIN ANALYZE on Cloud SQL"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 19,
+    "question": "Which BigQuery ML statement allows data analysts to train a forecasting or classification model using standard SQL?",
+    "options": {
+      "A": "CREATE MODEL ... OPTIONS(model_type=...)",
+      "B": "TRAIN PIPELINE ... WITH KERAS",
+      "C": "BUILD VERTEX ENDPOINT",
+      "D": "SELECT PREDICT_TRAIN(*)"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 20,
+    "question": "You want to automatically import Google Ads and Cloud Storage reports into BigQuery on a daily schedule with zero custom code. Which service should you use?",
+    "options": {
+      "A": "Cloud Data Fusion",
+      "B": "BigQuery Data Transfer Service",
+      "C": "Cloud Dataproc",
+      "D": "Cloud Pub/Sub"
+    },
+    "correct_answer": "B"
+  }
+]

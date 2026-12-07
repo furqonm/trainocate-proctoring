@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proctor Dashboard — Trainocate Proctoring</title>
+<style>
+  :root { --navy:#1a365d; --bg:#f4f6f9; --line:#e2e8f0; --muted:#718096; --red:#c53030; --amber:#b7791f; --green:#276749; --blue:#2b6cb0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; background:var(--bg); color:#1a202c; font-size:14px; }
+  header { background:var(--navy); color:#fff; height:56px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
+  header b { font-size:15px; }
+  header .meta { font-size:12px; color:#90cdf4; }
+  main { display:grid; grid-template-columns: minmax(520px, 1.1fr) 1fr; gap:16px; padding:16px 24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .card h2 { margin:0; padding:12px 16px; font-size:13px; font-weight:700; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #f1f4f8; vertical-align:middle; }
+  th { font-size:11px; color:var(--muted); font-weight:600; background:#f7fafc; text-transform:uppercase; letter-spacing:.4px; }
+  tr.sel { background:#ebf8ff; }
+  tr.click { cursor:pointer; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .ACTIVE { background:#c6f6d5; color:var(--green); }
+  .DISCONNECTED { background:#feebc8; color:#9c4221; }
+  .TERMINATED { background:#fed7d7; color:var(--red); }
+  .COMPLETED { background:#bee3f8; color:var(--blue); }
+  .CANCELLED { background:#e2e8f0; color:#4a5568; }
+  .RESET { background:#edf2f7; color:var(--muted); }
+  .SEVERE { background:#fed7d7; color:var(--red); }
+  .WARNING { background:#fefcbf; color:#7b6002; }
+  .INFO { background:#e2e8f0; color:#4a5568; }
+  .v-CONFIRMED { color:var(--green); } .v-NOT_CONFIRMED { color:var(--red); } .v-PENDING { color:var(--amber); }
+  .v-UNAVAILABLE, .v-ERROR, .v-N\/A { color:var(--muted); }
+  button { font:inherit; font-size:12px; padding:4px 10px; border-radius:5px; border:1px solid #cbd5e0; background:#fff; cursor:pointer; }
+  button.danger { border-color:#feb2b2; color:var(--red); }
+  .feed { max-height: calc(100vh - 120px); overflow:auto; }
+  .ev { display:grid; grid-template-columns: 128px 1fr; gap:12px; padding:12px 16px; border-bottom:1px solid #f1f4f8; }
+  .ev img { width:128px; height:96px; object-fit:cover; border-radius:4px; background:#edf2f7; cursor:zoom-in; }
+  .ev .noimg { width:128px; height:96px; border-radius:4px; background:#f7fafc; display:flex; align-items:center; justify-content:center; color:#a0aec0; font-size:11px; }
+  .ev .t { font-weight:700; font-size:13px; }
+  .ev .s { color:var(--muted); font-size:12px; margin-top:3px; }
+  .muted { color:var(--muted); }
+  #login { max-width:360px; margin:80px auto; }
+  #login input { width:100%; padding:10px; border:1px solid #cbd5e0; border-radius:6px; margin:12px 0; }
+  #zoom { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; }
+  #zoom img { max-width:90vw; max-height:90vh; }
+  #settingsModal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  #settingsCard { width:100%; max-width:860px; max-height:90vh; overflow:auto; background:#fff; border-radius:8px; border:1px solid var(--line); }
+  .cfg-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:10px; padding:12px 16px; }
+  .cfg-field label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:600; }
+  .cfg-field input, .cfg-field select { width:100%; padding:6px 8px; border:1px solid #cbd5e0; border-radius:4px; font-size:13px; }
+  .cfg-sec { font-size:12px; font-weight:700; color:var(--navy); padding:10px 16px 0; text-transform:uppercase; letter-spacing:.4px; }
+  .stack { display:flex; flex-direction:column; gap:16px; }
+</style>
+</head>
+<body>
+<header>
+  <b>Trainocate Secure Exam — Proctor Dashboard</b>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button onclick="archiveCompleted()" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);">Archive Completed/Terminated</button>
+    <button onclick="openSettings()" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);">Detection Settings</button>
+    <span class="meta" id="meta">—</span>
+  </div>
+</header>
+
+<div id="login" class="card" style="display:none; padding:20px;">
+  <b>Sign in as proctor</b>
+  <input id="tok" type="password" placeholder="Admin token (dev default: admin-dev)" />
+  <button onclick="saveToken()">Sign in</button>
+  <div id="loginErr" class="muted" style="margin-top:8px;"></div>
+</div>
+
+<main id="app" style="display:none;">
+  <div class="stack">
+    <div class="card">
+      <h2>Exam Sessions <span class="muted" style="font-weight:400">click a row to filter the log</span></h2>
+      <table>
+        <thead><tr><th>Participant</th><th>Status</th><th>Warnings</th><th>Events</th><th>Heartbeat</th><th>Score</th><th></th></tr></thead>
+        <tbody id="sessions"></tbody>
+      </table>
+      <div id="sessionsPager" class="pager" style="display:none;padding:8px 14px;border-top:1px solid var(--line);justify-content:space-between;align-items:center;font-size:12px;"></div>
+    </div>
+    <div class="card">
+      <h2>Registered Participants <button onclick="importCsv()">Reload participants.csv</button></h2>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Exam</th><th>Last status</th><th></th></tr></thead>
+        <tbody id="participants"></tbody>
+      </table>
+      <div id="participantsPager" class="pager" style="display:none;padding:8px 14px;border-top:1px solid var(--line);justify-content:space-between;align-items:center;font-size:12px;"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2><span id="feedTitle">Report and Evidence — all sessions</span> <button onclick="selectSession(null)">Show all</button></h2>
+    <div class="feed" id="feed"></div>
+    <div id="feedPager" class="pager" style="display:none;padding:8px 14px;border-top:1px solid var(--line);justify-content:space-between;align-items:center;font-size:12px;"></div>
+  </div>
+</main>
+
+<div id="zoom" onclick="this.style.display='none'"><img id="zoomImg" alt="" /></div>
+
+<div id="settingsModal" onclick="if(event.target===this) closeSettings()">
+  <div id="settingsCard">
+    <h2 style="margin:0;padding:14px 16px;font-size:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+      <span>Detection Sensitivity &amp; Network Baseline <span id="cfgVer" class="muted" style="font-weight:400"></span></span>
+      <div style="display:flex;gap:8px;">
+        <button onclick="resetSettings()">Reset Defaults</button>
+        <button onclick="saveSettings()" style="background:var(--blue);color:#fff;border-color:var(--blue);">Save Settings</button>
+        <button onclick="closeSettings()">Close</button>
+      </div>
+    </h2>
+    <div id="cfgBody" style="padding-bottom:16px;"></div>
+  </div>
+</div>
+
+<script>
+  let token = localStorage.getItem("proctorAdminToken") || "";
+  let selected = null;
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const fmtTime = (iso) => iso ? new Date(iso).toLocaleTimeString("en-GB") : "—";
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, { ...opts, headers: { "X-Admin-Token": token, "Content-Type": "application/json", ...(opts.headers || {}) } });
+    if (res.status === 401) { showLogin("Invalid admin token."); throw new Error("unauthorized"); }
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+  }
+
+  function showLogin(msg) {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    document.getElementById("loginErr").textContent = msg || "";
+  }
+  function saveToken() {
+    token = document.getElementById("tok").value.trim();
+    localStorage.setItem("proctorAdminToken", token);
+    document.getElementById("login").style.display = "none";
+    document.getElementById("app").style.display = "grid";
+    refresh();
+  }
+
+  function selectSession(id) {
+    selected = id;
+    pages.feed = 1;
+    document.getElementById("feedTitle").textContent = id ? `Report and Evidence — session ${id}` : "Report and Evidence — all sessions";
+    refresh();
+  }
+
+  async function terminate(id) {
+    const reason = prompt("Reason for terminating the exam:", "Terminated by proctor.");
+    if (reason === null) return;
+    await api(`/api/admin/sessions/${id}/terminate`, { method: "POST", body: JSON.stringify({ reason }) });
+    refresh();
+  }
+  async function resetParticipant(pid) {
+    if (!confirm(`Reset ${pid}? The participant can log in and retake the exam. Old logs are kept.`)) return;
+    await api(`/api/admin/participants/${encodeURIComponent(pid)}/reset`, { method: "POST" });
+    refresh();
+  }
+  async function importCsv() {
+    const r = await api("/api/admin/participants/import", { method: "POST" });
+    alert(`${r.imported} participants loaded.`);
+    refresh();
+  }
+  function zoom(src) {
+    document.getElementById("zoomImg").src = src;
+    document.getElementById("zoom").style.display = "flex";
+  }
+
+  let currentCfg = null;
+  const THRESH_FIELDS = [
+    ["eye_glance", "Eye Glance Threshold"],
+    ["head_yaw", "Head Yaw Threshold"],
+    ["head_pitch_up", "Head Pitch Up"],
+    ["head_pitch_down", "Head Pitch Down"],
+    ["speech_rms", "Speech RMS Threshold"],
+    ["hand_near_face_ratio", "Hand Near Face Ratio"],
+    ["hand_raise_eye_offset", "Hand Raise Eye Offset"],
+    ["standing_aspect_ratio", "Standing Aspect Ratio"],
+    ["person_min_area_ratio", "Person Min Area Ratio"],
+    ["face_min_area_ratio", "Face Min Area Ratio"],
+  ];
+
+  function renderSettingsForm(cfg) {
+    currentCfg = cfg;
+    document.getElementById("cfgVer").textContent = `(v${cfg.version ?? 1})`;
+    const ruleNames = Object.keys(cfg.min_occurrences_by_type || {});
+    const objNames = Object.keys(cfg.object_confidence || {});
+    document.getElementById("cfgBody").innerHTML = `
+      <div class="cfg-sec">Policy &amp; Network Baseline</div>
+      <div class="cfg-grid">
+        <div class="cfg-field"><label>Max Warnings</label><input id="cfg_max_warnings" type="number" min="1" max="20" value="${cfg.max_warnings}"></div>
+        <div class="cfg-field"><label>Heartbeat Interval (s)</label><input id="cfg_hb_int" type="number" min="2" max="60" value="${cfg.heartbeat_interval_seconds}"></div>
+        <div class="cfg-field"><label>Heartbeat Timeout (s)</label><input id="cfg_hb_to" type="number" min="10" max="300" value="${cfg.heartbeat_timeout_seconds}"></div>
+        <div class="cfg-field"><label>Sliding Window (ms)</label><input id="cfg_win_ms" type="number" min="1000" max="30000" step="500" value="${cfg.sliding_window_ms}"></div>
+        <div class="cfg-field"><label>Cooldown (ms)</label><input id="cfg_cd_ms" type="number" min="1000" max="60000" step="500" value="${cfg.cooldown_ms}"></div>
+        <div class="cfg-field"><label>Cell Phone Instant Conf</label><input id="cfg_phone_inst" type="number" min="0.1" max="1.0" step="0.05" value="${(cfg.instant_confidence_by_type||{}).CELL_PHONE ?? 0.65}"></div>
+      </div>
+      <div class="cfg-sec">AI Detection Thresholds</div>
+      <div class="cfg-grid">
+        ${THRESH_FIELDS.map(([k, lbl]) => `<div class="cfg-field"><label>${lbl}</label><input id="th_${k}" type="number" step="0.01" value="${(cfg.thresholds||{})[k]}"></div>`).join("")}
+      </div>
+      <div class="cfg-sec">Object Confidence Thresholds</div>
+      <div class="cfg-grid">
+        ${objNames.map(k => `<div class="cfg-field"><label>${esc(k)}</label><input id="obj_${esc(k)}" type="number" min="0.1" max="1.0" step="0.05" value="${cfg.object_confidence[k]}"></div>`).join("")}
+      </div>
+      <div class="cfg-sec">Per-Rule Min Occurrences &amp; Severity</div>
+      <div style="padding:8px 16px;">
+        <table>
+          <thead><tr><th>Rule</th><th>Min Hits in Window</th><th>Severity</th></tr></thead>
+          <tbody>
+            ${ruleNames.map(r => {
+              const sev = (cfg.severity_by_type || {})[r] || "WARNING";
+              return `<tr>
+                <td><b>${esc(r)}</b></td>
+                <td><input id="occ_${esc(r)}" type="number" min="1" max="20" value="${cfg.min_occurrences_by_type[r]}" style="width:80px;padding:4px 6px;border:1px solid #cbd5e0;border-radius:4px;"></td>
+                <td>
+                  <select id="sev_${esc(r)}" style="padding:4px 6px;border:1px solid #cbd5e0;border-radius:4px;">
+                    ${["SEVERE","WARNING","INFO"].map(opt => `<option value="${opt}" ${sev===opt?"selected":""}>${opt}</option>`).join("")}
+                  </select>
+                </td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  async function openSettings() {
+    if (!token) return showLogin();
+    const cfg = await api("/api/admin/proctoring-config");
+    renderSettingsForm(cfg);
+    document.getElementById("settingsModal").style.display = "flex";
+  }
+  function closeSettings() {
+    document.getElementById("settingsModal").style.display = "none";
+  }
+  async function saveSettings() {
+    if (!currentCfg) return;
+    const thresholds = {};
+    for (const [k] of THRESH_FIELDS) thresholds[k] = parseFloat(document.getElementById(`th_${k}`).value);
+    const object_confidence = {};
+    for (const k of Object.keys(currentCfg.object_confidence || {})) {
+      object_confidence[k] = parseFloat(document.getElementById(`obj_${k}`).value);
+    }
+    const min_occurrences_by_type = {};
+    const severity_by_type = { ...(currentCfg.severity_by_type || {}) };
+    for (const r of Object.keys(currentCfg.min_occurrences_by_type || {})) {
+      min_occurrences_by_type[r] = parseInt(document.getElementById(`occ_${r}`).value, 10);
+      severity_by_type[r] = document.getElementById(`sev_${r}`).value;
+    }
+    const patch = {
+      max_warnings: parseInt(document.getElementById("cfg_max_warnings").value, 10),
+      heartbeat_interval_seconds: parseInt(document.getElementById("cfg_hb_int").value, 10),
+      heartbeat_timeout_seconds: parseInt(document.getElementById("cfg_hb_to").value, 10),
+      sliding_window_ms: parseInt(document.getElementById("cfg_win_ms").value, 10),
+      cooldown_ms: parseInt(document.getElementById("cfg_cd_ms").value, 10),
+      instant_confidence_by_type: { CELL_PHONE: parseFloat(document.getElementById("cfg_phone_inst").value) },
+      thresholds,
+      object_confidence,
+      min_occurrences_by_type,
+      severity_by_type,
+    };
+    const updated = await api("/api/admin/proctoring-config", { method: "PUT", body: JSON.stringify(patch) });
+    renderSettingsForm(updated);
+    alert(`Settings saved (v${updated.version}). Clients will fetch these settings before starting an exam.`);
+  }
+  async function archiveCompleted() {
+    if (!token) return showLogin();
+    if (!confirm("Archive all COMPLETED and TERMINATED participants (data, evidence, and logs)? Participants who have not logged in or are still active/cancelled will remain on the dashboard.")) return;
+    try {
+      const res = await api("/api/admin/archive", { method: "POST" });
+      if (!res.archived_count) {
+        alert("No completed or terminated participants to archive.");
+        return;
+      }
+      selected = null;
+      pages.feed = 1;
+      document.getElementById("feedTitle").textContent = "Report and Evidence — all sessions";
+      await refresh();
+      alert(`Archived ${res.archived_count} participant(s) to archive/${res.archive_folder}`);
+    } catch (err) {
+      if (String(err.message) !== "unauthorized") alert("Archive failed: " + err.message);
+    }
+  }
+
+  async function resetSettings() {
+    if (!confirm("Reset all detection sensitivity and network baseline settings to defaults?")) return;
+    const updated = await api("/api/admin/proctoring-config/reset", { method: "POST" });
+    renderSettingsForm(updated);
+  }
+
+  const PAGE_SIZE = 20;
+  const pages = { sessions: 1, participants: 1, feed: 1 };
+  const cached = { sessions: [], participants: [], feed: [] };
+
+  function paginate(rows, key, pagerId) {
+    cached[key] = rows;
+    const pager = document.getElementById(pagerId);
+    const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    if (pages[key] > totalPages) pages[key] = totalPages;
+    if (rows.length <= PAGE_SIZE) {
+      pager.style.display = "none";
+      return rows;
+    }
+    const p = pages[key];
+    const start = (p - 1) * PAGE_SIZE;
+    pager.style.display = "flex";
+    pager.innerHTML = `
+      <span class="muted">Showing ${start + 1}–${Math.min(start + PAGE_SIZE, rows.length)} of ${rows.length}</span>
+      <span style="display:flex;gap:6px;align-items:center;">
+        <button onclick="setPage('${key}', -1)" ${p <= 1 ? "disabled" : ""}>Prev</button>
+        <span>Page ${p} / ${totalPages}</span>
+        <button onclick="setPage('${key}', 1)" ${p >= totalPages ? "disabled" : ""}>Next</button>
+      </span>`;
+    return rows.slice(start, start + PAGE_SIZE);
+  }
+
+  function setPage(key, delta) {
+    pages[key] = Math.max(1, pages[key] + delta);
+    if (key === "sessions") renderSessions(cached.sessions);
+    else if (key === "participants") renderParticipants(cached.participants);
+    else if (key === "feed") renderFeed(cached.feed);
+  }
+
+  function renderSessions(rows) {
+    const slice = paginate(rows, "sessions", "sessionsPager");
+    document.getElementById("sessions").innerHTML = slice.map(s => {
+      const live = s.status === "ACTIVE" || s.status === "DISCONNECTED";
+      return `<tr class="click ${s.session_id === selected ? "sel" : ""}" onclick="selectSession('${s.session_id}')">
+        <td><b>${esc(s.participant_id)}</b><div class="muted" style="font-size:12px">${esc(s.name)} · started ${fmtTime(s.started_at)}</div></td>
+        <td><span class="pill ${s.status}">${s.status}</span>${s.termination_reason ? `<div class="muted" style="font-size:11px;max-width:200px">${esc(s.termination_reason)}</div>` : ""}</td>
+        <td>${s.warnings_count}</td>
+        <td>${s.event_count}</td>
+        <td class="muted">${live ? `${s.seconds_since_heartbeat}s ago` : "—"}</td>
+        <td>${s.score_percentage ?? "—"}${s.score_percentage != null ? "%" : ""}</td>
+        <td onclick="event.stopPropagation()">${live ? `<button class="danger" onclick="terminate('${s.session_id}')">Terminate</button>` : ""}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="7" class="muted">No sessions yet.</td></tr>`;
+  }
+
+  function renderParticipants(rows) {
+    const slice = paginate(rows, "participants", "participantsPager");
+    document.getElementById("participants").innerHTML = slice.map(p => `<tr>
+      <td><b>${esc(p.participant_id)}</b></td><td>${esc(p.name)}</td><td>${esc(p.exam_code)}</td>
+      <td>${p.last_status ? `<span class="pill ${p.last_status}">${p.last_status}</span>` : `<span class="muted">not logged in</span>`}</td>
+      <td>${p.last_status && p.last_status !== "RESET" ? `<button onclick="resetParticipant('${esc(p.participant_id)}')">Reset</button>` : ""}</td>
+    </tr>`).join("");
+  }
+
+  function renderFeed(events) {
+    const slice = paginate(events, "feed", "feedPager");
+    document.getElementById("feed").innerHTML = slice.map(e => {
+      const img = `/api/admin/evidence/${e.id}?token=${encodeURIComponent(token)}`;
+      const counts = e.verify && e.verify.counts ? Object.entries(e.verify.counts).filter(([, n]) => n > 0).map(([k, n]) => `${k}: ${n}`).join(", ") : "";
+      const verify = e.verify_status === "N/A" ? "" :
+        `<div class="s">YOLO verification: <b class="v-${e.verify_status}">${e.verify_status}</b>${counts ? ` (${esc(counts)})` : ""}${e.verify && e.verify.error ? ` — ${esc(e.verify.error)}` : ""}</div>`;
+      return `<div class="ev">
+        ${e.has_photo ? `<img src="${img}" onclick="zoom('${img}')" alt="evidence" />` : `<div class="noimg">no photo</div>`}
+        <div>
+          <div class="t"><span class="pill ${e.severity}">${e.severity}</span> ${esc(e.event_type)} <span class="muted" style="font-weight:400">· ${esc(e.participant_id)}</span></div>
+          <div class="s">${esc(e.reason)}</div>
+          <div class="s">${fmtTime(e.received_at)} · action: <b>${esc(e.action)}</b>${e.confidence != null ? ` · conf ${e.confidence}` : ""}</div>
+          ${verify}
+        </div>
+      </div>`;
+    }).join("") || `<div class="ev muted">No events yet.</div>`;
+  }
+
+  async function refresh() {
+    if (!token) return showLogin();
+    try {
+      const q = selected ? `?session_id=${selected}` : "";
+      const [sessions, participants, events] = await Promise.all([
+        api("/api/admin/sessions"), api("/api/admin/participants"), api(`/api/admin/events${q}`),
+      ]);
+      renderSessions(sessions);
+      renderParticipants(participants);
+      renderFeed(events);
+      const active = sessions.filter(s => s.status === "ACTIVE").length;
+      document.getElementById("meta").textContent = `${active} active sessions · updated ${new Date().toLocaleTimeString("en-GB")}`;
+    } catch (err) {
+      if (String(err.message) !== "unauthorized") document.getElementById("meta").textContent = "Failed to load: " + err.message;
+    }
+  }
+
+  if (token) { document.getElementById("app").style.display = "grid"; refresh(); } else { showLogin(); }
+  setInterval(() => { if (document.getElementById("app").style.display !== "none") refresh(); }, 3000);
+</script>
+</body>
+</html>

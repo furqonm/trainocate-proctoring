@@ -1,0 +1,7 @@
+data/proctoring.db
+evidence/
+logs/
+archive/
+models/*.pt
+__pycache__/
+.venv/

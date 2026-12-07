@@ -1,0 +1,112 @@
+[
+  {
+    "id": 171,
+    "question": "What is an indirect prompt injection attack against an AI agent?",
+    "options": {
+      "A": "Malicious instructions hidden inside untrusted external data (emails, web pages, PDFs, DB rows) that hijack the agent's next tool calls",
+      "B": "A user mistyping a password twice",
+      "C": "A slow Wi-Fi connection",
+      "D": "Running Python 3.12 instead of 3.11"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 172,
+    "question": "Which Google Cloud service acts as a centralized guardrail layer to screen LLM prompts and responses for prompt injection, PII, and unsafe content?",
+    "options": {
+      "A": "Model Armor",
+      "B": "Cloud Filestore",
+      "C": "Cloud DNS",
+      "D": "Cloud Composer"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 173,
+    "question": "How should tool execution permissions be designed for an enterprise agent acting on behalf of an employee?",
+    "options": {
+      "A": "Propagate the authenticated user's identity/OAuth permissions (on-behalf-of) rather than running all tools with an overly broad admin service account",
+      "B": "Give the agent Organization Admin privileges for convenience",
+      "C": "Disable authentication on internal APIs",
+      "D": "Store admin passwords in the system prompt"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 174,
+    "question": "Why are deterministic code-level guardrails (e.g., before_tool_callback checks, regex/PII filters, max refund caps) needed in addition to system prompt rules?",
+    "options": {
+      "A": "System prompts are probabilistic and can be bypassed; code-level checks enforce hard invariants before any side effect occurs",
+      "B": "System prompts cannot contain negative words",
+      "C": "Code-level checks double the model's temperature",
+      "D": "Vertex AI ignores system instructions"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 175,
+    "question": "You want to prevent an agent from exfiltrating internal customer data by calling an arbitrary external URL or webhook. Which control is most effective?",
+    "options": {
+      "A": "Restrict outbound network egress (VPC / Cloud NAT / allowlisted domains) and strictly allowlist tool endpoints",
+      "B": "Ask the model politely not to leak data",
+      "C": "Use HTTP instead of HTTPS",
+      "D": "Disable Cloud Logging"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 176,
+    "question": "In Vertex AI Gemini, what do Safety Settings control?",
+    "options": {
+      "A": "Blocking thresholds across harm categories (hate speech, harassment, sexually explicit, dangerous content)",
+      "B": "SQL query execution speed",
+      "C": "Cloud Storage bucket lifecycle rules",
+      "D": "CPU thread count"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 177,
+    "question": "Why should Sensitive Data Protection (Cloud DLP) sanitize PII before prompts/logs are stored in long-term analytics?",
+    "options": {
+      "A": "To prevent accidental retention of credit cards, SSNs, or personal secrets in observability logs",
+      "B": "To make logs impossible to parse",
+      "C": "To increase storage billing",
+      "D": "To disable tracing"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 178,
+    "question": "If an agent is allowed to generate and run SQL against BigQuery for business users, what architectural safeguard prevents destructive DDL/DML or cross-tenant leaks?",
+    "options": {
+      "A": "Run with a read-only service account, Authorized Views / row-level security, and dry-run cost/statement validation before execution",
+      "B": "Grant BigQuery Admin to every end user",
+      "C": "Allow DROP TABLE statements in production",
+      "D": "Disable IAM checks"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 179,
+    "question": "What is 'excessive agency' in the OWASP Top 10 for LLM Applications?",
+    "options": {
+      "A": "Granting an agent unnecessary permissions, destructive tools, or unchecked autonomy that amplifies mistakes or prompt injection",
+      "B": "Using too many CSS classes",
+      "C": "Setting temperature to 0.1",
+      "D": "Running unit tests in CI"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 180,
+    "question": "When an agent presents factual claims synthesized from internal policies, how do you reduce silent misinformation risk?",
+    "options": {
+      "A": "Require inline citations linked to retrieved source documents and expose a 'cannot verify' fallback when evidence is missing",
+      "B": "Instruct the model to always sound confident even when guessing",
+      "C": "Hide all sources from the user",
+      "D": "Increase temperature to 1.8"
+    },
+    "correct_answer": "A"
+  }
+]

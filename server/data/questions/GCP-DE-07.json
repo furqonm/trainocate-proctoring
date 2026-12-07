@@ -1,0 +1,112 @@
+[
+  {
+    "id": 61,
+    "question": "Compliance requires retaining raw audit logs in Cloud Storage for 7 years. Logs are rarely accessed after 90 days, yet must be readable in milliseconds if audited. Which lifecycle rule is most cost-effective?",
+    "options": {
+      "A": "Keep in Standard Storage for 7 years",
+      "B": "Object Lifecycle Management rule transitioning objects to Archive Storage after 90 days",
+      "C": "Store in Cloud SQL with daily backups",
+      "D": "Delete objects after 90 days"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 62,
+    "question": "Which Cloud Storage storage class is ideal for data accessed less than once every 30 days (monthly reporting), with lower storage cost than Standard?",
+    "options": {
+      "A": "Nearline Storage",
+      "B": "Archive Storage",
+      "C": "Autoclass disabled Standard",
+      "D": "Filestore Basic HDD"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 63,
+    "question": "Which Cloud Storage feature automatically moves objects between Standard, Nearline, Coldline, and Archive classes based on actual access patterns?",
+    "options": {
+      "A": "Autoclass",
+      "B": "Uniform bucket-level access",
+      "C": "Requester Pays",
+      "D": "Object Hold"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 64,
+    "question": "You want to prevent any user—including project owners—from deleting or overwriting compliance records in a Cloud Storage bucket for 5 years. Which feature enforces this?",
+    "options": {
+      "A": "Locked Bucket Retention Policy (WORM)",
+      "B": "Standard IAM Viewer role",
+      "C": "Signed URLs",
+      "D": "Object Versioning alone"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 65,
+    "question": "How does BigLake improve querying Apache Iceberg or Parquet data stored in Cloud Storage from BigQuery and Spark?",
+    "options": {
+      "A": "It provides unified fine-grained IAM/column-level security, metadata caching, and open-format interoperability",
+      "B": "It converts all files into CSV",
+      "C": "It requires copying data into Compute Engine disks",
+      "D": "It disables encryption at rest"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 66,
+    "question": "Which open-source columnar file format offers strong compression, predicate pushdown, and schema evolution for analytical data lakes?",
+    "options": {
+      "A": "Apache Parquet",
+      "B": "Plain CSV",
+      "C": "Raw TXT logs",
+      "D": "BMP images"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 67,
+    "question": "Why should you enable Uniform Bucket-Level Access on Cloud Storage buckets used in enterprise data lakes?",
+    "options": {
+      "A": "It disables legacy per-object ACLs so permissions are governed consistently by IAM policies",
+      "B": "It makes every object publicly readable",
+      "C": "It removes storage charges",
+      "D": "It disables encryption"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 68,
+    "question": "You need to grant a partner temporary 15-minute read access to one specific export file in Cloud Storage without creating a Google account for them. What should you generate?",
+    "options": {
+      "A": "A V4 Signed URL",
+      "B": "A Project Owner IAM binding",
+      "C": "A VPC Service Controls perimeter",
+      "D": "An Archive lifecycle rule"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 69,
+    "question": "What is the benefit of Dual-Region or Multi-Region Cloud Storage buckets compared to Single-Region buckets?",
+    "options": {
+      "A": "Higher availability and geo-redundancy across multiple regions (with higher storage/egress considerations)",
+      "B": "Zero network latency from any continent",
+      "C": "Free cross-continent egress",
+      "D": "Automatic SQL indexing"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 70,
+    "question": "When transferring 80 TB of legacy data from an on-premises NAS into Cloud Storage over a slow 50 Mbps internet link, which option is fastest?",
+    "options": {
+      "A": "Transfer Appliance (physical encrypted appliance shipped to Google)",
+      "B": "Single-threaded gsutil cp over HTTP",
+      "C": "Pub/Sub streaming messages",
+      "D": "Emailing files to Cloud Functions"
+    },
+    "correct_answer": "A"
+  }
+]

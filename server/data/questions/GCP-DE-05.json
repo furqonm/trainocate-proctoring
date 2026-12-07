@@ -1,0 +1,112 @@
+[
+  {
+    "id": 41,
+    "question": "Your data team runs short-lived ad-hoc PySpark jobs reading from and writing to Cloud Storage, and wants zero idle cluster management. What is the best Google Cloud option?",
+    "options": {
+      "A": "Dataproc Serverless (Spark batch)",
+      "B": "Long-running Dataproc cluster with 20 high-CPU nodes 24/7",
+      "C": "Single Compute Engine VM with local HDFS",
+      "D": "Cloud Functions with 512 MB RAM"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 42,
+    "question": "Why is storing persistent data in Cloud Storage (gs://) preferred over HDFS on Dataproc clusters?",
+    "options": {
+      "A": "HDFS is faster only on single-node clusters",
+      "B": "Decoupling compute from storage lets you delete idle clusters without losing data and scale compute independently",
+      "C": "Cloud Storage does not support Parquet or ORC",
+      "D": "Dataproc cannot read from HDFS"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 43,
+    "question": "You run a persistent Dataproc cluster for predictable Spark workloads and want to reduce compute costs without risking cluster metadata loss. Which worker configuration is recommended?",
+    "options": {
+      "A": "Use Spot / Preemptible VMs as secondary workers while keeping primary workers on standard VMs",
+      "B": "Use Spot VMs for the master node",
+      "C": "Disable Cloud Storage connector",
+      "D": "Run everything on GPU nodes"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 44,
+    "question": "Which Dataproc feature automatically deletes an ephemeral cluster after a period of inactivity (e.g., 30 minutes)?",
+    "options": {
+      "A": "Scheduled Deletion (max_idle / idle_delete_ttl)",
+      "B": "Cluster Autoscaling Policy",
+      "C": "Dataproc Metastore",
+      "D": "Kerberos security mode"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 45,
+    "question": "You have multiple ephemeral Dataproc clusters and Dataproc Serverless Spark jobs that need to share Hive table schemas and partitions. Which managed service provides a shared Hive metastore?",
+    "options": {
+      "A": "Dataproc Metastore",
+      "B": "Cloud Spanner",
+      "C": "Memorystore for Redis",
+      "D": "Cloud SQL Read Replica"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 46,
+    "question": "You want to submit a multi-step Spark + Pig + Hive pipeline on an ephemeral Dataproc cluster that spins up, runs all steps in order, and tears down automatically. Which feature should you use?",
+    "options": {
+      "A": "Dataproc Workflow Templates",
+      "B": "Compute Engine Instance Templates",
+      "C": "Cloud Build triggers",
+      "D": "BigQuery Scheduled Queries"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 47,
+    "question": "When migrating on-premises Spark/Hadoop jobs to Dataproc, what causes 'OutOfMemoryError' on executors if partitions are too large?",
+    "options": {
+      "A": "Too few Spark shuffle partitions or skewed keys; increase spark.sql.shuffle.partitions or salt skewed keys",
+      "B": "Too many small files in Cloud Storage",
+      "C": "Enabling Dataproc Metastore",
+      "D": "Using Parquet instead of CSV"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 48,
+    "question": "Which Dataproc Serverless feature allows data scientists to run interactive PySpark notebooks without provisioning clusters?",
+    "options": {
+      "A": "Dataproc Serverless Interactive Sessions (Jupyter / Vertex AI Workbench)",
+      "B": "Cloud Shell 5 GB home directory",
+      "C": "App Engine Standard",
+      "D": "Cloud Tasks"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 49,
+    "question": "In a Dataproc cluster, which node type stores HDFS blocks and runs YARN NodeManagers?",
+    "options": {
+      "A": "Master node",
+      "B": "Primary worker nodes",
+      "C": "Bastion host",
+      "D": "NAT gateway"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 50,
+    "question": "How does Enhanced Flexibility Mode (EFM) on Dataproc improve jobs that use Spot/Preemptible secondary workers?",
+    "options": {
+      "A": "It keeps intermediate shuffle data on primary workers/HCFS so Spot worker preemption does not force full stage recomputation",
+      "B": "It disables Spot VM preemption",
+      "C": "It converts Spark jobs into BigQuery SQL",
+      "D": "It encrypts HDFS with customer-supplied keys"
+    },
+    "correct_answer": "A"
+  }
+]

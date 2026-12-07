@@ -1,0 +1,112 @@
+[
+  {
+    "id": 31,
+    "question": "In Cloud Pub/Sub, three independent microservices (billing, analytics, audit) must each receive a complete copy of every order event published to one topic. How should you configure Pub/Sub?",
+    "options": {
+      "A": "Create one shared subscription consumed by all three services",
+      "B": "Create three separate subscriptions attached to the same topic",
+      "C": "Create three topics and duplicate messages manually",
+      "D": "Enable message ordering on a single subscription"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 32,
+    "question": "You want multiple instances of the same worker service to share the load of processing messages from a single backlog so each message is processed by only one worker. How do you configure this?",
+    "options": {
+      "A": "Create a separate subscription per worker instance",
+      "B": "Attach all worker instances to the same subscription",
+      "C": "Use three separate topics",
+      "D": "Disable acknowledgements"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 33,
+    "question": "A downstream Cloud Run endpoint cannot handle sudden traffic spikes from a Pub/Sub topic. Which delivery mode lets the subscriber control its pull rate and flow?",
+    "options": {
+      "A": "Push subscription without rate limits",
+      "B": "Pull subscription (or StreamingPull with flow control settings)",
+      "C": "BigQuery subscription",
+      "D": "Dead-letter topic only"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 34,
+    "question": "Messages containing corrupt payloads repeatedly fail processing and get redelivered in Pub/Sub, blocking healthy traffic. Which feature isolates poison-pill messages after N delivery attempts?",
+    "options": {
+      "A": "Message retention duration",
+      "B": "Dead-letter topic (max_delivery_attempts)",
+      "C": "Seek to timestamp",
+      "D": "Snapshot"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 35,
+    "question": "You need events with the same customer_id to be delivered to a subscriber strictly in the order they were published. What must you set on publish and on the subscription?",
+    "options": {
+      "A": "Set ordering_key on messages and enable enable_message_ordering on the subscription",
+      "B": "Use random UUIDs as attributes",
+      "C": "Increase ack_deadline_seconds to 600",
+      "D": "Switch to Cloud Storage notifications"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 36,
+    "question": "How can you prevent publishers from sending malformed JSON events that break downstream BigQuery pipelines?",
+    "options": {
+      "A": "Attach a Pub/Sub Schema (Avro or Protocol Buffers) to the topic",
+      "B": "Validate schemas only inside BigQuery views",
+      "C": "Disable IAM permissions for publishers",
+      "D": "Increase message retention to 31 days"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 37,
+    "question": "You accidentally deployed a buggy subscriber that acknowledged messages without saving them over the last 2 hours. How can you replay those messages if retain_acked_messages was enabled?",
+    "options": {
+      "A": "Use Pub/Sub Seek to a timestamp 2 hours ago",
+      "B": "Recreate the topic from scratch",
+      "C": "Read from the dead-letter topic",
+      "D": "Use BigQuery time travel on the subscription"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 38,
+    "question": "Which Pub/Sub subscription type writes messages directly to a BigQuery table without needing a Dataflow job in between?",
+    "options": {
+      "A": "Cloud Storage subscription",
+      "B": "BigQuery subscription",
+      "C": "Push webhook subscription",
+      "D": "Pull batch subscription"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 39,
+    "question": "What is the maximum message retention duration configurable on a Pub/Sub topic or subscription?",
+    "options": {
+      "A": "24 hours",
+      "B": "7 days",
+      "C": "31 days",
+      "D": "365 days"
+    },
+    "correct_answer": "C"
+  },
+  {
+    "id": 40,
+    "question": "In a Pub/Sub Push subscription calling a private Cloud Run service, how should you authenticate requests securely?",
+    "options": {
+      "A": "Embed a static API key in the URL query string",
+      "B": "Configure OIDC token authentication using a dedicated service account with roles/run.invoker",
+      "C": "Make the Cloud Run service allow unauthenticated public traffic",
+      "D": "Use HTTP Basic Auth over plain HTTP"
+    },
+    "correct_answer": "B"
+  }
+]

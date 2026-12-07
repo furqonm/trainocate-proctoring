@@ -1,0 +1,112 @@
+[
+  {
+    "id": 121,
+    "question": "What is Google's Agent Development Kit (ADK)?",
+    "options": {
+      "A": "An open-source, code-first Python/Java framework for building, evaluating, and orchestrating single and multi-agent AI systems optimized for Gemini and Vertex AI",
+      "B": "A relational SQL database engine",
+      "C": "A hardware GPU driver for Windows",
+      "D": "A static HTML templating library"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 122,
+    "question": "Which Vertex AI managed runtime lets you deploy ADK, LangGraph, or custom Python agents with managed scaling, sessions, and tracing?",
+    "options": {
+      "A": "Vertex AI Agent Engine (formerly Reasoning Engine)",
+      "B": "Cloud Filestore",
+      "C": "Cloud Spanner",
+      "D": "Cloud Scheduler"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 123,
+    "question": "In ADK, what is the role of an LlmAgent's instruction vs description?",
+    "options": {
+      "A": "instruction guides the agent's behavior/reasoning; description tells a parent/coordinator agent when to delegate to this sub-agent",
+      "B": "Both are ignored at runtime",
+      "C": "description is only for billing invoices",
+      "D": "instruction is sent only to Cloud Logging"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 124,
+    "question": "How do you give an ADK agent the ability to perform actions or query databases?",
+    "options": {
+      "A": "Attach Python functions, Built-in tools, OpenAPI tools, or MCP tools to the agent's tools list",
+      "B": "Edit the Gemini model binary weights manually",
+      "C": "Hardcode answers inside CSS",
+      "D": "Use bash sed scripts inside Cloud Storage"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 125,
+    "question": "In ADK, how can a tool inspect or mutate per-session shared state safely across turns?",
+    "options": {
+      "A": "Via ToolContext (tool_context.state)",
+      "B": "By writing global variables to /etc/passwd",
+      "C": "By storing secrets in HTML cookies",
+      "D": "By restarting the Python interpreter each turn"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 126,
+    "question": "What is the purpose of ADK's built-in web/dev UI (adk web) during development?",
+    "options": {
+      "A": "Interactive local testing, inspecting step-by-step events, tool calls, state changes, and agent traces",
+      "B": "Compiling Rust binaries for Windows",
+      "C": "Managing DNS records",
+      "D": "Replacing BigQuery"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 127,
+    "question": "Which ADK workflow agent executes a fixed list of sub-agents one after another in order?",
+    "options": {
+      "A": "SequentialAgent",
+      "B": "ParallelAgent",
+      "C": "LoopAgent",
+      "D": "RandomAgent"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 128,
+    "question": "In Vertex AI Agent Builder, when is a no-code/low-code conversational playbook preferable vs a code-first ADK agent?",
+    "options": {
+      "A": "Playbooks fit rapid customer-service flows with Vertex AI Conversation; code-first ADK fits complex custom logic, CI/CD, and multi-agent orchestration",
+      "B": "Playbooks are only for training Vision models",
+      "C": "ADK cannot call Gemini models",
+      "D": "They cannot run on Google Cloud"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 129,
+    "question": "What happens when an ADK agent sets output_key='research_summary'?",
+    "options": {
+      "A": "Its final response text is automatically saved into session.state['research_summary'] for downstream agents to read",
+      "B": "It deletes the session history",
+      "C": "It prints the API key to stdout",
+      "D": "It converts the output to an MP3 file"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 130,
+    "question": "Which callback hooks in ADK allow you to enforce guardrails, logging, or caching right before/after a model or tool call?",
+    "options": {
+      "A": "before_model_callback, after_model_callback, before_tool_callback, after_tool_callback",
+      "B": "on_window_resize only",
+      "C": "sql_before_insert triggers",
+      "D": "git_pre_commit hooks"
+    },
+    "correct_answer": "A"
+  }
+]

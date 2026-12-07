@@ -1,0 +1,112 @@
+[
+  {
+    "id": 21,
+    "question": "An Apache Beam streaming pipeline on Cloud Dataflow receives IoT events delayed by up to 15 minutes due to offline mobile devices. How do you ensure late data is included in the correct event-time window?",
+    "options": {
+      "A": "Use GlobalWindow without triggers",
+      "B": "Configure Watermarks with allowedLateness of 15 minutes and accumulating triggers",
+      "C": "Switch to processing-time windows only",
+      "D": "Drop all elements arriving after 1 minute"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 22,
+    "question": "Which Dataflow feature separates streaming state storage and shuffle from worker VMs so autoscaling is faster and worker disk bottlenecks are avoided?",
+    "options": {
+      "A": "Streaming Engine",
+      "B": "Dataflow Prime Vertical Autoscaling only",
+      "C": "Local SSD persistent disks",
+      "D": "Preemptible master nodes"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 23,
+    "question": "For batch Dataflow jobs with heavy GroupByKey and Join transforms, which service offloads shuffle operations from worker VMs?",
+    "options": {
+      "A": "Dataflow Shuffle",
+      "B": "Cloud Pub/Sub",
+      "C": "Cloud DNS",
+      "D": "Artifact Registry"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 24,
+    "question": "Your team builds reusable Dataflow pipelines that non-developers need to launch with different input/output parameters via CLI or Cloud Composer. Which packaging mechanism should you use?",
+    "options": {
+      "A": "Classic Templates only",
+      "B": "Dataflow Flex Templates (Docker image in Artifact Registry + template spec in GCS)",
+      "C": "Hardcoded Python scripts on Compute Engine",
+      "D": "Cloud Run static containers"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 25,
+    "question": "In Apache Beam, which transform converts a PCollection<KV<K, V>> into grouped values per key across a window?",
+    "options": {
+      "A": "ParDo",
+      "B": "GroupByKey",
+      "C": "Flatten",
+      "D": "Partition"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 26,
+    "question": "Why should you use Combine.perKey instead of GroupByKey followed by a manual sum in Apache Beam?",
+    "options": {
+      "A": "Combine.perKey performs partial pre-aggregation on workers before shuffling",
+      "B": "GroupByKey does not support numeric types",
+      "C": "Combine.perKey skips windowing completely",
+      "D": "GroupByKey only works in batch mode"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 27,
+    "question": "How do you cleanly route malformed JSON records to a dead-letter table in BigQuery without failing the entire Dataflow pipeline?",
+    "options": {
+      "A": "Let the DoFn throw an uncaught RuntimeException",
+      "B": "Use TupleTag side outputs (withOutputTags) to emit invalid records to a dead-letter PCollection",
+      "C": "Log errors to stdout and drop the pipeline",
+      "D": "Restart the Dataflow job automatically"
+    },
+    "correct_answer": "B"
+  },
+  {
+    "id": 28,
+    "question": "Which windowing strategy groups user clickstream events into bursts separated by at least 10 minutes of inactivity?",
+    "options": {
+      "A": "FixedWindows(10 min)",
+      "B": "SlidingWindows(10 min)",
+      "C": "Sessions(gapDuration = 10 min)",
+      "D": "GlobalWindow"
+    },
+    "correct_answer": "C"
+  },
+  {
+    "id": 29,
+    "question": "When updating a running streaming Dataflow job without losing in-flight state, which flag must you pass?",
+    "options": {
+      "A": "--update",
+      "B": "--replace_all",
+      "C": "--force_restart",
+      "D": "--drain_only"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 30,
+    "question": "What is the difference between --drain and --cancel when stopping a streaming Dataflow job?",
+    "options": {
+      "A": "--drain stops reading new input and finishes processing buffered/windowed data; --cancel halts immediately",
+      "B": "--cancel waits 24 hours before stopping",
+      "C": "Both behave identically",
+      "D": "--drain deletes the destination BigQuery table"
+    },
+    "correct_answer": "A"
+  }
+]

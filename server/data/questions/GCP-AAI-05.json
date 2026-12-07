@@ -1,0 +1,112 @@
+[
+  {
+    "id": 141,
+    "question": "What is the primary purpose of Grounding in Gemini / Vertex AI?",
+    "options": {
+      "A": "Anchoring model responses to verifiable external sources (Vertex AI Search, Google Search, or enterprise RAG) with citations to reduce hallucinations",
+      "B": "Lowering the model's clock frequency",
+      "C": "Disabling system instructions",
+      "D": "Removing all punctuation from responses"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 142,
+    "question": "Which Google Cloud service provides managed document chunking, hybrid (keyword + semantic) search, and enterprise permissions-aware RAG out of the box?",
+    "options": {
+      "A": "Vertex AI Search (RAG / Datastores)",
+      "B": "Cloud Memorystore",
+      "C": "Cloud Armor",
+      "D": "Cloud DNS"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 143,
+    "question": "Why is hybrid search (combining dense vector embeddings + sparse BM25/keyword matching) superior to pure vector search for enterprise agents?",
+    "options": {
+      "A": "Exact product codes, error IDs, and acronyms are matched accurately by keywords while semantic meaning is captured by vectors",
+      "B": "Hybrid search does not require any index",
+      "C": "Vector search cannot process English text",
+      "D": "BM25 automatically trains Gemini weights"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 144,
+    "question": "What makes 'Agentic RAG' different from standard single-step RAG?",
+    "options": {
+      "A": "The agent can reformulate queries, choose across multiple datastores, inspect retrieved chunks for sufficiency, and retrieve again before answering",
+      "B": "Agentic RAG never uses a vector database",
+      "C": "It retrieves every document in the company on every turn",
+      "D": "It disables citations"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 145,
+    "question": "Which Vertex AI managed service handles document ingestion, chunking, embedding, and retrieval specifically designed as a RAG Engine API?",
+    "options": {
+      "A": "Vertex AI RAG Engine",
+      "B": "Cloud Spanner",
+      "C": "Cloud Scheduler",
+      "D": "Cloud NAT"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 146,
+    "question": "When building RAG with your own database on Google Cloud (PostgreSQL + pgvector or AlloyDB AI), why is metadata filtering (e.g., department, access_group, effective_date) critical?",
+    "options": {
+      "A": "It enforces document-level authorization and prevents retrieving outdated or unauthorized documents",
+      "B": "It increases embedding dimensions to 100,000",
+      "C": "It disables SQL transactions",
+      "D": "It replaces HTTPS"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 147,
+    "question": "How does Context Caching in Vertex AI Gemini help agents that repeatedly query a fixed 200-page policy manual?",
+    "options": {
+      "A": "It caches the tokenized prefix on Google's side, reducing latency and input token costs across subsequent turns",
+      "B": "It deletes the policy manual after 1 query",
+      "C": "It converts PDFs into audio files",
+      "D": "It disables function calling"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 148,
+    "question": "What happens if your document chunk size is too tiny (e.g., 50 tokens without overlap) in a RAG agent?",
+    "options": {
+      "A": "Important surrounding context and cross-sentence relationships are lost, degrading answer accuracy",
+      "B": "The model runs 100x slower due to fewer tokens",
+      "C": "Vertex AI rejects the chunks",
+      "D": "Vector similarity always returns 1.0"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 149,
+    "question": "Why should RAG agents enforce document-level ACLs at retrieval time rather than asking the LLM 'not to reveal restricted chunks'?",
+    "options": {
+      "A": "Relying on prompt instructions alone is vulnerable to prompt injection; filtering before the LLM sees chunks guarantees data isolation",
+      "B": "LLMs cannot read ACL strings",
+      "C": "Prompt instructions cost more than vector search",
+      "D": "Retrieval filtering is only for images"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 150,
+    "question": "Which Vertex AI Grounding check evaluates how well a generated response is actually supported by the retrieved context?",
+    "options": {
+      "A": "Groundedness / Check Grounding API",
+      "B": "BLEU score on random strings",
+      "C": "ICMP ping",
+      "D": "DNS lookup"
+    },
+    "correct_answer": "A"
+  }
+]

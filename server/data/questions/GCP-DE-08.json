@@ -1,0 +1,112 @@
+[
+  {
+    "id": 71,
+    "question": "You are building a vehicle telemetry platform ingesting millions of writes per second with sub-10 ms single-row read latency by vehicle_id and latest timestamp. Which Google Cloud database should you use?",
+    "options": {
+      "A": "Cloud Bigtable",
+      "B": "BigQuery",
+      "C": "Cloud Storage",
+      "D": "Cloud Composer"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 72,
+    "question": "In Cloud Bigtable, why is using a monotonically increasing timestamp as the leading part of the row key an anti-pattern?",
+    "options": {
+      "A": "It causes write hotspotting on a single tablet server",
+      "B": "Bigtable does not allow numeric characters in row keys",
+      "C": "It automatically deletes older rows",
+      "D": "It disables replication"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 73,
+    "question": "Which Cloud Bigtable row key design avoids hotspotting while enabling fast range scans for a specific device's recent telemetry?",
+    "options": {
+      "A": "device_id#reverse_timestamp",
+      "B": "current_timestamp_only",
+      "C": "sequential_auto_increment_id",
+      "D": "random_uuid_without_device_id"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 74,
+    "question": "A global banking ledger requires relational SQL, foreign keys, horizontal write scaling across continents, and strong external consistency (99.999% SLA). Which database fits?",
+    "options": {
+      "A": "Cloud Spanner",
+      "B": "Cloud SQL single-zone",
+      "C": "Memorystore for Memcached",
+      "D": "BigQuery"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 75,
+    "question": "Which Google Cloud database is best for a regional transactional ERP application (under 5 TB) already built on PostgreSQL with standard relational ACID needs?",
+    "options": {
+      "A": "Cloud SQL for PostgreSQL (High Availability regional)",
+      "B": "Cloud Bigtable",
+      "C": "Firestore in Datastore mode",
+      "D": "Cloud Storage Archive"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 76,
+    "question": "You need sub-millisecond in-memory caching for session state and real-time leaderboards in front of Cloud SQL. Which managed service should you use?",
+    "options": {
+      "A": "Memorystore for Redis / Valkey",
+      "B": "BigQuery",
+      "C": "Cloud Dataproc",
+      "D": "Cloud Data Fusion"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 77,
+    "question": "How can you replicate real-time transactional changes (CDC) from Cloud SQL or Oracle into BigQuery with minimal operational code?",
+    "options": {
+      "A": "Datastream",
+      "B": "Manual nightly pg_dump via cron",
+      "C": "Cloud DNS",
+      "D": "Cloud Scheduler alone"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 78,
+    "question": "Which NoSQL document database on Google Cloud provides built-in offline sync and real-time listeners for mobile/web apps?",
+    "options": {
+      "A": "Firestore",
+      "B": "Cloud Bigtable",
+      "C": "Cloud Spanner",
+      "D": "BigQuery"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 79,
+    "question": "In Cloud Spanner, what is the purpose of interleaved tables (INTERLEAVE IN PARENT)?",
+    "options": {
+      "A": "Co-locating child rows physically with their parent row to speed up parent-child joins",
+      "B": "Exporting data to BigQuery automatically",
+      "C": "Disabling ACID transactions",
+      "D": "Compressing JSON blobs only"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 80,
+    "question": "You observe high CPU on one Cloud Bigtable cluster during batch analytics scans while live app traffic also hits the cluster. What is the recommended Bigtable architecture?",
+    "options": {
+      "A": "Use multi-cluster replication with separate app profiles routing live traffic to Cluster A and batch/Spark reads to Cluster B",
+      "B": "Delete all data older than 1 hour",
+      "C": "Switch Bigtable to HDD nodes only for live reads",
+      "D": "Disable garbage collection policies"
+    },
+    "correct_answer": "A"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": 191,
+    "question": "Which serverless Google Cloud compute service is ideal for hosting an HTTP/SSE agent API or MCP server that scales to zero when idle and handles concurrent requests?",
+    "options": {
+      "A": "Cloud Run",
+      "B": "Cloud Filestore",
+      "C": "Cloud DNS",
+      "D": "Dataproc Metastore"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 192,
+    "question": "When deploying an agent to Vertex AI Agent Engine vs self-hosting on Cloud Run/GKE, what is the main advantage of Agent Engine?",
+    "options": {
+      "A": "Managed agent lifecycle, integrated Sessions/Memory Bank, built-in Cloud Trace/telemetry, and zero container-orchestration boilerplate",
+      "B": "Free unlimited Gemini tokens",
+      "C": "It runs only on Windows laptops",
+      "D": "It eliminates the need for IAM"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 193,
+    "question": "How can you prevent cold-start latency spikes for a customer-facing agent service deployed on Cloud Run?",
+    "options": {
+      "A": "Configure min_instances >= 1 and enable CPU boost during startup",
+      "B": "Set max_instances = 0",
+      "C": "Store model weights inside SQLite",
+      "D": "Disable HTTP keep-alive"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 194,
+    "question": "Which optimization improves perceived responsiveness for users waiting on a multi-step agent?",
+    "options": {
+      "A": "Streaming partial status updates ('Searching policy...', 'Calling order API...') and token streaming via SSE/WebSockets",
+      "B": "Waiting silently until all 10 steps finish before sending anything",
+      "C": "Increasing timeout to 1 hour",
+      "D": "Disabling all tools"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 195,
+    "question": "How can you reduce Gemini API costs by 40–70% in a multi-agent system without sacrificing final answer quality?",
+    "options": {
+      "A": "Route simple intent classification and tool-routing to Gemini Flash while reserving larger reasoning models for complex synthesis, and use Context Caching",
+      "B": "Run every request 3 times and average them",
+      "C": "Send entire raw database dumps on every turn",
+      "D": "Disable streaming responses"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 196,
+    "question": "When an upstream Vertex AI or external tool API returns HTTP 429 (quota/rate limit) or 503, how should your production agent handle it?",
+    "options": {
+      "A": "Retry with exponential backoff + jitter and optionally fall back to another region/model or graceful user message",
+      "B": "Tight while-True loop with 0 ms sleep",
+      "C": "Immediately crash the container",
+      "D": "Expose raw API keys in the error response"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 197,
+    "question": "What does Provisioned Throughput in Vertex AI provide for high-volume enterprise agent deployments?",
+    "options": {
+      "A": "Reserved, predictable Gemini token-per-second capacity with consistent low latency and flat-rate/committed pricing",
+      "B": "Free Cloud Storage egress",
+      "C": "Automatic Windows OS lockdown",
+      "D": "Unlimited GKE nodes at zero cost"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 198,
+    "question": "Why is storing system prompts and agent configurations versioned in Git / Artifact Registry / Config Management essential before production rollout?",
+    "options": {
+      "A": "It enables peer review, automated eval gating in CI/CD, and instant rollback if a prompt change introduces regressions",
+      "B": "Git automatically translates prompts into SQL",
+      "C": "Vertex AI cannot load prompts unless stored in .zip",
+      "D": "It disables safety filters"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 199,
+    "question": "In a multi-region production deployment on Google Cloud, how can you improve availability if one Vertex AI region experiences transient capacity limits?",
+    "options": {
+      "A": "Use Vertex AI Global Endpoint or client/router failover across supported regions",
+      "B": "Hardcode a single localhost URL",
+      "C": "Disable retries",
+      "D": "Store state in local /tmp files only"
+    },
+    "correct_answer": "A"
+  },
+  {
+    "id": 200,
+    "question": "Before launching an internal agentic AI app to employees, what minimum readiness checklist should pass?",
+    "options": {
+      "A": "Automated evals passing, IAM least-privilege + Model Armor guardrails verified, telemetry/cost budgets configured, and HITL fallbacks tested",
+      "B": "Only checking that the CSS button is blue",
+      "C": "Giving every user Project Owner role",
+      "D": "Disabling all logging and rate limits"
+    },
+    "correct_answer": "A"
+  }
+]
